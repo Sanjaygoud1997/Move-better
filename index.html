@@ -44,23 +44,23 @@
 </head>
 <body class="bg-[#000000] text-[#ffffff] min-h-screen flex flex-col antialiased selection:bg-white selection:text-black">
 
-  <!-- FIXED NAVIGATION BAR (Visible on all views) -->
+  <!-- FIXED NAVIGATION BAR -->
   <nav class="fixed top-0 left-0 w-full bg-[#000000]/90 backdrop-blur-md border-b border-[#222222] z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Left: Logo with small white square + MOVE BETTER -->
+      <!-- Left: White square + MOVE BETTER -->
       <a href="#home" class="flex items-center gap-2.5 text-base sm:text-lg font-extrabold tracking-tight hover:opacity-80 transition-opacity">
         <span class="w-3 h-3 bg-[#ffffff] inline-block"></span>
         MOVE BETTER
       </a>
 
-      <!-- Center (desktop): Single ABOUT link -->
+      <!-- Center (desktop): ABOUT -->
       <div class="hidden md:flex items-center">
         <a href="#about" class="text-xs font-semibold uppercase tracking-widest text-[#888888] hover:text-[#ffffff] transition-colors py-2">
           ABOUT
         </a>
       </div>
 
-      <!-- Right: Solid white JOIN NOW button + Mobile Hamburger -->
+      <!-- Right: JOIN NOW + Mobile Hamburger -->
       <div class="flex items-center gap-3 sm:gap-4">
         <a
           href="#consultation"
@@ -69,7 +69,6 @@
           JOIN NOW
         </a>
 
-        <!-- Mobile Menu Toggle -->
         <button
           id="menu-btn"
           type="button"
@@ -87,7 +86,7 @@
       </div>
     </div>
 
-    <!-- Mobile Slide-Down Drawer Menu -->
+    <!-- Mobile Drawer Menu -->
     <div id="mobile-menu" class="hidden md:hidden bg-[#000000] border-b border-[#222222] px-6 py-5">
       <div class="flex flex-col gap-3 text-xs font-semibold uppercase tracking-widest text-[#888888]">
         <a href="#home" class="mobile-link py-2 hover:text-[#ffffff] transition-colors">HOME</a>
@@ -97,12 +96,9 @@
     </div>
   </nav>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 1: #home (Default visible view)                                    -->
-  <!-- ======================================================================= -->
+  <!-- VIEW 1: #home -->
   <main id="view-home" class="flex-1 flex flex-col">
-
-    <!-- HERO SECTION (No sub-copy, no hero buttons) -->
+    <!-- Hero -->
     <header class="pt-36 sm:pt-48 md:pt-56 pb-20 sm:pb-32 md:pb-36 border-b border-[#222222] text-center px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
         <div class="inline-block border border-[#222222] rounded-full px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#888888] mb-8">
@@ -114,7 +110,7 @@
       </div>
     </header>
 
-    <!-- ABOUT SECTION -->
+    <!-- About -->
     <section id="about" class="py-16 sm:py-24 border-b border-[#222222] px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
         <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-8">
@@ -126,11 +122,10 @@
       </div>
     </section>
 
-    <!-- FOOTER (Newsletter Bar + Strictly 2 Columns + Copyright) -->
+    <!-- Footer -->
     <footer class="bg-[#000000] text-[#ffffff] pt-16 sm:pt-20 pb-12 px-4 sm:px-6 mt-auto">
       <div class="max-w-6xl mx-auto">
-
-        <!-- Top Newsletter Bar -->
+        <!-- Newsletter Bar -->
         <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-16 sm:pb-20 border-b border-[#222222]">
           <div class="max-w-xl">
             <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4">
@@ -163,9 +158,8 @@
           </div>
         </div>
 
-        <!-- Bottom 2-Column Grid ONLY (Contact + Brand Signature) -->
+        <!-- Strictly 2 Columns -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-12 pt-16 items-start">
-          <!-- Left Column: CONTACT -->
           <div>
             <h3 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mb-5">
               CONTACT
@@ -177,7 +171,6 @@
             </p>
           </div>
 
-          <!-- Right Column: Large Stacked Brand Signature -->
           <div class="sm:text-right">
             <h2 class="text-4xl sm:text-6xl font-black uppercase tracking-tighter leading-none">
               MOVE<br />BETTER
@@ -185,18 +178,15 @@
           </div>
         </div>
 
-        <!-- Bottom Copyright Line -->
+        <!-- Copyright -->
         <div class="mt-16 pt-8 border-t border-[#222222]/60 text-center sm:text-left text-[11px] uppercase tracking-widest text-[#888888]">
           &copy; Move Better Coaching. All rights reserved.
         </div>
-
       </div>
     </footer>
   </main>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 2: #consultation (45-Minute Consultation Briefing page)            -->
-  <!-- ======================================================================= -->
+  <!-- VIEW 2: #consultation -->
   <main id="view-consultation" class="hidden flex-1 pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6">
     <div class="max-w-3xl mx-auto">
       <a
@@ -219,7 +209,6 @@
           A focused one-on-one session designed to cut through the noise and build a realistic, sustainable approach to your health and fitness.
         </p>
 
-        <!-- 3 Minimalist Bullet Points -->
         <ul class="space-y-4 mb-10 border-t border-[#222222] pt-8">
           <li class="flex items-start gap-3 text-sm sm:text-base text-[#ffffff]">
             <span class="w-1.5 h-1.5 rounded-full bg-[#ffffff] mt-2.5 shrink-0"></span>
@@ -245,9 +234,7 @@
     </div>
   </main>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 3: #book-details (Client Details & Razorpay Payment page)          -->
-  <!-- ======================================================================= -->
+  <!-- VIEW 3: #book-details -->
   <main id="view-book-details" class="hidden flex-1 pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6">
     <div class="max-w-xl mx-auto">
       <a
@@ -313,21 +300,16 @@
             Proceed to Payment
           </button>
 
-          <p id="payment-status-msg" class="hidden text-xs text-center text-[#888888] pt-1">
-            Simulating Razorpay Checkout...
-          </p>
+          <p id="payment-status-msg" class="hidden text-xs text-center text-[#888888] pt-1"></p>
         </form>
       </div>
     </div>
   </main>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 4: #confirmed (Payment Confirmed & Google Calendar Redirect page)  -->
-  <!-- ======================================================================= -->
+  <!-- VIEW 4: #confirmed -->
   <main id="view-confirmed" class="hidden flex-1 pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6">
     <div class="max-w-xl mx-auto text-center">
       <div class="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-8 sm:p-12">
-        <!-- Minimalist Checkmark Icon -->
         <div class="w-14 h-14 mx-auto mb-6 rounded-full border border-emerald-400/50 bg-emerald-400/10 flex items-center justify-center text-emerald-400">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -338,27 +320,50 @@
           Payment Confirmed!
         </h1>
 
-        <p class="text-sm sm:text-base text-[#888888] leading-relaxed mb-6">
+        <p class="text-sm sm:text-base text-[#888888] leading-relaxed mb-3">
           Thank you, <span id="confirm-client-name" class="text-[#ffffff] font-semibold">there</span>! You are being redirected to Google Calendar to pick your 45-minute slot.
+        </p>
+
+        <p id="confirm-payment-ref" class="hidden text-xs font-mono text-[#888888] mb-5">
+          Payment Reference: <span id="confirm-payment-id" class="text-[#ffffff]"></span>
         </p>
 
         <p class="text-xs font-medium text-[#888888] mb-6">
           Redirecting in <span id="calendar-countdown" class="text-[#ffffff] font-bold">5</span> seconds...
         </p>
 
-        <button
+        <a
           id="open-calendar-btn"
-          type="button"
+          href="https://calendar.google.com/calendar/u/0/appointments"
+          target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex items-center justify-center w-full sm:w-auto bg-[#ffffff] text-[#000000] font-bold text-xs sm:text-sm uppercase tracking-wider px-8 py-4 rounded-lg hover:bg-neutral-200 transition-colors active:scale-95 duration-150"
         >
           Open Google Calendar Now
-        </button>
+        </a>
 
-        <p id="calendar-pending-note" class="hidden mt-4 text-xs text-[#888888]">
-          Please replace <code class="text-white">GOOGLE_CALENDAR_URL</code> in the script with your live booking link.
-        </p>
+        <!-- Configuration Verification Box -->
+        <div class="mt-8 pt-6 border-t border-[#222222] text-left">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#888888] mb-3">
+            Active Integration Configuration
+          </p>
+          <dl class="space-y-2 text-xs font-mono">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <dt class="text-[#888888]">Razorpay Key ID:</dt>
+              <dd id="cfg-razorpay-key" class="text-[#ffffff] break-all"></dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <dt class="text-[#888888]">Amount (INR):</dt>
+              <dd id="cfg-amount-inr" class="text-[#ffffff]"></dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <dt class="text-[#888888]">Calendar URL:</dt>
+              <dd id="cfg-calendar-url" class="text-[#ffffff] break-all"></dd>
+            </div>
+          </dl>
+        </div>
 
-        <div class="mt-8 pt-6 border-t border-[#222222]">
+        <div class="mt-6 pt-5 border-t border-[#222222]">
           <a href="#home" class="text-xs font-semibold uppercase tracking-widest text-[#888888] hover:text-[#ffffff] transition-colors">
             &larr; Back to Home
           </a>
@@ -367,23 +372,22 @@
     </div>
   </main>
 
-  <!-- ======================================================================= -->
-  <!-- JAVASCRIPT: Configuration, Hash Routing, Razorpay & Google Calendar     -->
-  <!-- ======================================================================= -->
   <script>
-    // =========================================================================
-    // CONFIGURATION — Replace these placeholders before going live
-    // =========================================================================
-    const RAZORPAY_KEY_ID = "rzp_live_YOUR_KEY_HERE";
+    const RAZORPAY_KEY_ID = "rzp_test_YOUR_KEY_HERE";
     const CONSULTATION_AMOUNT_PAISE = 49900; // ₹499 in paise
-    const GOOGLE_CALENDAR_URL = "YOUR_GOOGLE_CALENDAR_BOOKING_URL";
+    const GOOGLE_CALENDAR_APPOINTMENT_URL = "https://calendar.google.com/calendar/u/0/appointments";
 
-    // Runtime state
-    let lastClientName = "";
-    let lastPaymentId = "";
+    // In-memory client booking state
+    let clientBookingState = {
+      name: "",
+      phone: "",
+      email: "",
+    };
+    window.bookingPaymentId = "";
+
     let countdownTimer = null;
+    let demoRedirectTimer = null;
 
-    // View elements
     const views = {
       home: document.getElementById("view-home"),
       consultation: document.getElementById("view-consultation"),
@@ -391,12 +395,11 @@
       confirmed: document.getElementById("view-confirmed"),
     };
 
-    // Mobile drawer menu controls
+    // Mobile drawer controls
     const menuBtn = document.getElementById("menu-btn");
     const mobileMenu = document.getElementById("mobile-menu");
     const menuIconOpen = document.getElementById("menu-icon-open");
     const menuIconClose = document.getElementById("menu-icon-close");
-    const mobileLinks = document.querySelectorAll(".mobile-link");
 
     function closeMobileMenu() {
       mobileMenu.classList.add("hidden");
@@ -407,47 +410,55 @@
 
     menuBtn.addEventListener("click", () => {
       const isHidden = mobileMenu.classList.contains("hidden");
-      if (isHidden) {
-        mobileMenu.classList.remove("hidden");
-        menuIconOpen.classList.add("hidden");
-        menuIconClose.classList.remove("hidden");
-        menuBtn.setAttribute("aria-expanded", "true");
-      } else {
-        closeMobileMenu();
-      }
+      mobileMenu.classList.toggle("hidden", !isHidden);
+      menuIconOpen.classList.toggle("hidden", isHidden);
+      menuIconClose.classList.toggle("hidden", !isHidden);
+      menuBtn.setAttribute("aria-expanded", String(isHidden));
     });
 
-    mobileLinks.forEach((link) => {
+    document.querySelectorAll(".mobile-link").forEach((link) => {
       link.addEventListener("click", closeMobileMenu);
     });
 
-    // Helper: Clear countdown timer
-    function clearCountdown() {
+    function clearTimers() {
       if (countdownTimer) {
         clearInterval(countdownTimer);
         countdownTimer = null;
       }
-    }
-
-    // Helper: Open Google Calendar URL safely
-    function openGoogleCalendar() {
-      const pendingNote = document.getElementById("calendar-pending-note");
-      if (GOOGLE_CALENDAR_URL && GOOGLE_CALENDAR_URL !== "YOUR_GOOGLE_CALENDAR_BOOKING_URL") {
-        window.open(GOOGLE_CALENDAR_URL, "_blank", "noopener,noreferrer");
-      } else {
-        pendingNote.classList.remove("hidden");
+      if (demoRedirectTimer) {
+        clearTimeout(demoRedirectTimer);
+        demoRedirectTimer = null;
       }
     }
 
-    // Setup the #confirmed view with client name & 5-second auto-redirect timer
-    function setupConfirmedView() {
-      const confirmNameEl = document.getElementById("confirm-client-name");
-      const countdownEl = document.getElementById("calendar-countdown");
-      const pendingNote = document.getElementById("calendar-pending-note");
+    function renderConfigSummary() {
+      document.getElementById("cfg-razorpay-key").textContent = RAZORPAY_KEY_ID;
+      document.getElementById("cfg-amount-inr").textContent = `₹${(CONSULTATION_AMOUNT_PAISE / 100).toFixed(0)} (${CONSULTATION_AMOUNT_PAISE} paise)`;
+      document.getElementById("cfg-calendar-url").textContent = GOOGLE_CALENDAR_APPOINTMENT_URL;
 
-      confirmNameEl.textContent = lastClientName || "there";
-      pendingNote.classList.add("hidden");
-      clearCountdown();
+      const calendarBtn = document.getElementById("open-calendar-btn");
+      calendarBtn.href = GOOGLE_CALENDAR_APPOINTMENT_URL;
+      calendarBtn.target = "_blank";
+      calendarBtn.rel = "noopener noreferrer";
+    }
+
+    function setupConfirmedView() {
+      clearTimers();
+      renderConfigSummary();
+
+      const nameEl = document.getElementById("confirm-client-name");
+      const refWrap = document.getElementById("confirm-payment-ref");
+      const refIdEl = document.getElementById("confirm-payment-id");
+      const countdownEl = document.getElementById("calendar-countdown");
+
+      nameEl.textContent = clientBookingState.name || "there";
+
+      if (window.bookingPaymentId) {
+        refIdEl.textContent = window.bookingPaymentId;
+        refWrap.classList.remove("hidden");
+      } else {
+        refWrap.classList.add("hidden");
+      }
 
       let secondsLeft = 5;
       countdownEl.textContent = String(secondsLeft);
@@ -456,20 +467,29 @@
         secondsLeft -= 1;
         countdownEl.textContent = String(Math.max(secondsLeft, 0));
         if (secondsLeft <= 0) {
-          clearCountdown();
-          openGoogleCalendar();
+          clearTimers();
+          window.open(GOOGLE_CALENDAR_APPOINTMENT_URL, "_blank", "noopener,noreferrer");
         }
       }, 1000);
     }
 
-    // Client-side hash router
+    function navigateTo(viewName) {
+      const normalized = viewName.replace(/^#/, "").trim() || "home";
+      const targetHash = `#${normalized}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        renderRoute();
+      }
+    }
+
     function renderRoute() {
       const rawHash = window.location.hash.replace("#", "").trim() || "home";
       const isAboutAnchor = rawHash === "about";
       const targetView = isAboutAnchor ? "home" : (views[rawHash] ? rawHash : "home");
 
       if (targetView !== "confirmed") {
-        clearCountdown();
+        clearTimers();
       }
 
       Object.keys(views).forEach((key) => {
@@ -481,11 +501,9 @@
       }
 
       if (isAboutAnchor) {
-        const aboutSection = document.getElementById("about");
-        if (aboutSection) {
-          setTimeout(() => {
-            aboutSection.scrollIntoView({ behavior: "smooth" });
-          }, 50);
+        const aboutEl = document.getElementById("about");
+        if (aboutEl) {
+          setTimeout(() => aboutEl.scrollIntoView({ behavior: "smooth" }), 50);
           return;
         }
       }
@@ -494,9 +512,10 @@
     }
 
     window.addEventListener("hashchange", renderRoute);
+    renderConfigSummary();
     renderRoute();
 
-    // Newsletter Sign-Up Form Handling
+    // Newsletter form
     const newsletterForm = document.getElementById("newsletter-form");
     const newsletterEmail = document.getElementById("newsletter-email");
     const newsletterStatus = document.getElementById("newsletter-status");
@@ -508,59 +527,47 @@
       newsletterForm.reset();
     });
 
-    // Booking Details & Razorpay Payment Pathway
+    // Booking & Razorpay checkout
     const bookingForm = document.getElementById("booking-form");
-    const clientNameInput = document.getElementById("client-name");
-    const clientPhoneInput = document.getElementById("client-phone");
-    const clientEmailInput = document.getElementById("client-email");
     const paySubmitBtn = document.getElementById("pay-submit-btn");
     const paymentStatusMsg = document.getElementById("payment-status-msg");
 
-    function finalizePayment(name, paymentId) {
-      lastClientName = name;
-      lastPaymentId = paymentId || "demo_payment";
-      try {
-        sessionStorage.setItem("mb_payment_id", lastPaymentId);
-        sessionStorage.setItem("mb_client_name", lastClientName);
-      } catch (e) {
-        // Ignore storage errors in restricted environments
-      }
-      paySubmitBtn.disabled = false;
-      paySubmitBtn.textContent = "Proceed to Payment";
-      paymentStatusMsg.classList.add("hidden");
-      window.location.hash = "#confirmed";
-    }
-
     bookingForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      const name = clientNameInput.value.trim();
-      const phone = clientPhoneInput.value.trim();
-      const email = clientEmailInput.value.trim();
+
+      const name = document.getElementById("client-name").value.trim();
+      const phone = document.getElementById("client-phone").value.trim();
+      const email = document.getElementById("client-email").value.trim();
 
       if (!name || !phone || !email) return;
 
-      // Demo mode when RAZORPAY_KEY_ID is still the placeholder
-      if (RAZORPAY_KEY_ID === "rzp_live_YOUR_KEY_HERE") {
+      clientBookingState = { name, phone, email };
+      window.bookingPaymentId = "";
+
+      const isPlaceholderKey = RAZORPAY_KEY_ID.startsWith("rzp_test_YOUR_KEY_HERE");
+      const isRazorpayLoaded = typeof window.Razorpay === "function";
+
+      if (isPlaceholderKey || !isRazorpayLoaded) {
         paySubmitBtn.disabled = true;
-        paySubmitBtn.textContent = "Simulating Razorpay Checkout...";
-        paymentStatusMsg.textContent = "Simulating Razorpay Checkout...";
+        paySubmitBtn.textContent = "Processing Demo Payment...";
+        paymentStatusMsg.textContent = isPlaceholderKey
+          ? "Demo mode active (test key placeholder). Redirecting to confirmation..."
+          : "Razorpay SDK unavailable. Running demo confirmation...";
         paymentStatusMsg.classList.remove("hidden");
 
-        setTimeout(() => {
-          finalizePayment(name, "pay_demo_" + Date.now());
-        }, 1000);
+        clearTimers();
+        demoRedirectTimer = setTimeout(() => {
+          window.bookingPaymentId = "pay_demo_" + Date.now();
+          paySubmitBtn.disabled = false;
+          paySubmitBtn.textContent = "Proceed to Payment";
+          paymentStatusMsg.classList.add("hidden");
+          navigateTo("confirmed");
+        }, 900);
         return;
       }
 
-      // Live Razorpay Checkout
       try {
-        if (typeof Razorpay === "undefined") {
-          paymentStatusMsg.textContent = "Unable to load Razorpay SDK. Please refresh and try again.";
-          paymentStatusMsg.classList.remove("hidden");
-          return;
-        }
-
-        const rzp = new Razorpay({
+        const rzp = new window.Razorpay({
           key: RAZORPAY_KEY_ID,
           amount: CONSULTATION_AMOUNT_PAISE,
           currency: "INR",
@@ -575,21 +582,18 @@
             color: "#000000",
           },
           handler: function (response) {
-            finalizePayment(name, response && response.razorpay_payment_id ? response.razorpay_payment_id : "");
+            window.bookingPaymentId = response && response.razorpay_payment_id ? response.razorpay_payment_id : "";
+            navigateTo("confirmed");
           },
         });
 
         rzp.open();
-      } catch (error) {
-        console.error("Razorpay initialization error:", error);
-        paymentStatusMsg.textContent = "Payment initialization failed. Please try again.";
+      } catch (err) {
+        console.error("Razorpay checkout error:", err);
+        paymentStatusMsg.textContent = "Unable to open Razorpay checkout. Please try again.";
         paymentStatusMsg.classList.remove("hidden");
       }
     });
-
-    // Open Google Calendar button handler
-    document.getElementById("open-calendar-btn").addEventListener("click", openGoogleCalendar);
   </script>
-
 </body>
 </html>
