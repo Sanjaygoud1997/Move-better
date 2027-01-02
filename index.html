@@ -47,7 +47,7 @@
   <!-- FIXED NAVIGATION BAR -->
   <nav class="fixed top-0 left-0 w-full bg-[#000000]/90 backdrop-blur-md border-b border-[#222222] z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Left: White square + MOVE BETTER -->
+      <!-- Left: Logo -->
       <a href="#home" class="flex items-center gap-2.5 text-base sm:text-lg font-extrabold tracking-tight hover:opacity-80 transition-opacity">
         <span class="w-3 h-3 bg-[#ffffff] inline-block"></span>
         MOVE BETTER
@@ -201,9 +201,13 @@
           • 1-on-1 Consultation
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-tight mb-5">
+        <h1 class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-tight mb-4">
           45-Minute Consultation
         </h1>
+
+        <p class="text-2xl sm:text-3xl font-extrabold text-[#ffffff] mb-6">
+          ₹2,499
+        </p>
 
         <p class="text-[#888888] text-sm sm:text-base leading-relaxed mb-8">
           A focused one-on-one session designed to cut through the noise and build a realistic, sustainable approach to your health and fitness.
@@ -248,6 +252,9 @@
         <h1 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mb-3">
           Complete Your Details
         </h1>
+        <p class="text-sm font-semibold text-[#ffffff] mb-2">
+          45-Minute Consultation &mdash; ₹2,499
+        </p>
         <p class="text-sm text-[#888888] leading-relaxed mb-8">
           Fill in your information below to proceed to secure payment. After payment is confirmed, you will be redirected to Google Calendar to pick your 45-minute slot.
         </p>
@@ -297,10 +304,10 @@
             type="submit"
             class="w-full bg-[#ffffff] text-[#000000] font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-lg hover:bg-neutral-200 transition-colors active:scale-95 duration-150 mt-2"
           >
-            Proceed to Payment
+            Pay ₹2,499 &amp; Proceed
           </button>
 
-          <p id="payment-status-msg" class="hidden text-xs text-center text-[#888888] pt-1"></p>
+          <p id="payment-error-msg" class="hidden text-xs text-center text-red-400 pt-1"></p>
         </form>
       </div>
     </div>
@@ -334,7 +341,7 @@
 
         <a
           id="open-calendar-btn"
-          href="https://calendar.google.com/calendar/u/0/appointments"
+          href="https://calendar.app.google/zUHdRm3GmRXsjUrV7"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center w-full sm:w-auto bg-[#ffffff] text-[#000000] font-bold text-xs sm:text-sm uppercase tracking-wider px-8 py-4 rounded-lg hover:bg-neutral-200 transition-colors active:scale-95 duration-150"
@@ -342,28 +349,7 @@
           Open Google Calendar Now
         </a>
 
-        <!-- Configuration Verification Box -->
-        <div class="mt-8 pt-6 border-t border-[#222222] text-left">
-          <p class="text-[10px] font-bold uppercase tracking-widest text-[#888888] mb-3">
-            Active Integration Configuration
-          </p>
-          <dl class="space-y-2 text-xs font-mono">
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <dt class="text-[#888888]">Razorpay Key ID:</dt>
-              <dd id="cfg-razorpay-key" class="text-[#ffffff] break-all"></dd>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <dt class="text-[#888888]">Amount (INR):</dt>
-              <dd id="cfg-amount-inr" class="text-[#ffffff]"></dd>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <dt class="text-[#888888]">Calendar URL:</dt>
-              <dd id="cfg-calendar-url" class="text-[#ffffff] break-all"></dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="mt-6 pt-5 border-t border-[#222222]">
+        <div class="mt-8 pt-6 border-t border-[#222222]">
           <a href="#home" class="text-xs font-semibold uppercase tracking-widest text-[#888888] hover:text-[#ffffff] transition-colors">
             &larr; Back to Home
           </a>
@@ -373,9 +359,9 @@
   </main>
 
   <script>
-    const RAZORPAY_KEY_ID = "rzp_test_YOUR_KEY_HERE";
-    const CONSULTATION_AMOUNT_PAISE = 49900; // ₹499 in paise
-    const GOOGLE_CALENDAR_APPOINTMENT_URL = "https://calendar.google.com/calendar/u/0/appointments";
+    const RAZORPAY_KEY_ID = "rzp_live_TeMqnJ0AqRKTTp";
+    const CONSULTATION_AMOUNT_PAISE = 249900; // ₹2,499
+    const GOOGLE_CALENDAR_URL = "https://calendar.app.google/zUHdRm3GmRXsjUrV7";
 
     // In-memory client booking state
     let clientBookingState = {
@@ -383,10 +369,8 @@
       phone: "",
       email: "",
     };
-    window.bookingPaymentId = "";
-
+    let latestPaymentId = "";
     let countdownTimer = null;
-    let demoRedirectTimer = null;
 
     const views = {
       home: document.getElementById("view-home"),
@@ -420,41 +404,27 @@
       link.addEventListener("click", closeMobileMenu);
     });
 
-    function clearTimers() {
+    function clearCountdown() {
       if (countdownTimer) {
         clearInterval(countdownTimer);
         countdownTimer = null;
       }
-      if (demoRedirectTimer) {
-        clearTimeout(demoRedirectTimer);
-        demoRedirectTimer = null;
-      }
-    }
-
-    function renderConfigSummary() {
-      document.getElementById("cfg-razorpay-key").textContent = RAZORPAY_KEY_ID;
-      document.getElementById("cfg-amount-inr").textContent = `₹${(CONSULTATION_AMOUNT_PAISE / 100).toFixed(0)} (${CONSULTATION_AMOUNT_PAISE} paise)`;
-      document.getElementById("cfg-calendar-url").textContent = GOOGLE_CALENDAR_APPOINTMENT_URL;
-
-      const calendarBtn = document.getElementById("open-calendar-btn");
-      calendarBtn.href = GOOGLE_CALENDAR_APPOINTMENT_URL;
-      calendarBtn.target = "_blank";
-      calendarBtn.rel = "noopener noreferrer";
     }
 
     function setupConfirmedView() {
-      clearTimers();
-      renderConfigSummary();
+      clearCountdown();
 
       const nameEl = document.getElementById("confirm-client-name");
       const refWrap = document.getElementById("confirm-payment-ref");
       const refIdEl = document.getElementById("confirm-payment-id");
       const countdownEl = document.getElementById("calendar-countdown");
+      const calendarBtn = document.getElementById("open-calendar-btn");
 
+      calendarBtn.href = GOOGLE_CALENDAR_URL;
       nameEl.textContent = clientBookingState.name || "there";
 
-      if (window.bookingPaymentId) {
-        refIdEl.textContent = window.bookingPaymentId;
+      if (latestPaymentId) {
+        refIdEl.textContent = latestPaymentId;
         refWrap.classList.remove("hidden");
       } else {
         refWrap.classList.add("hidden");
@@ -467,8 +437,8 @@
         secondsLeft -= 1;
         countdownEl.textContent = String(Math.max(secondsLeft, 0));
         if (secondsLeft <= 0) {
-          clearTimers();
-          window.open(GOOGLE_CALENDAR_APPOINTMENT_URL, "_blank", "noopener,noreferrer");
+          clearCountdown();
+          window.location.href = GOOGLE_CALENDAR_URL;
         }
       }, 1000);
     }
@@ -489,7 +459,7 @@
       const targetView = isAboutAnchor ? "home" : (views[rawHash] ? rawHash : "home");
 
       if (targetView !== "confirmed") {
-        clearTimers();
+        clearCountdown();
       }
 
       Object.keys(views).forEach((key) => {
@@ -512,7 +482,6 @@
     }
 
     window.addEventListener("hashchange", renderRoute);
-    renderConfigSummary();
     renderRoute();
 
     // Newsletter form
@@ -527,13 +496,14 @@
       newsletterForm.reset();
     });
 
-    // Booking & Razorpay checkout
+    // Booking & Live Razorpay Checkout (no demo fallback)
     const bookingForm = document.getElementById("booking-form");
-    const paySubmitBtn = document.getElementById("pay-submit-btn");
-    const paymentStatusMsg = document.getElementById("payment-status-msg");
+    const paymentErrorMsg = document.getElementById("payment-error-msg");
 
     bookingForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      paymentErrorMsg.classList.add("hidden");
+      paymentErrorMsg.textContent = "";
 
       const name = document.getElementById("client-name").value.trim();
       const phone = document.getElementById("client-phone").value.trim();
@@ -542,37 +512,21 @@
       if (!name || !phone || !email) return;
 
       clientBookingState = { name, phone, email };
-      window.bookingPaymentId = "";
+      latestPaymentId = "";
 
-      const isPlaceholderKey = RAZORPAY_KEY_ID.startsWith("rzp_test_YOUR_KEY_HERE");
-      const isRazorpayLoaded = typeof window.Razorpay === "function";
-
-      if (isPlaceholderKey || !isRazorpayLoaded) {
-        paySubmitBtn.disabled = true;
-        paySubmitBtn.textContent = "Processing Demo Payment...";
-        paymentStatusMsg.textContent = isPlaceholderKey
-          ? "Demo mode active (test key placeholder). Redirecting to confirmation..."
-          : "Razorpay SDK unavailable. Running demo confirmation...";
-        paymentStatusMsg.classList.remove("hidden");
-
-        clearTimers();
-        demoRedirectTimer = setTimeout(() => {
-          window.bookingPaymentId = "pay_demo_" + Date.now();
-          paySubmitBtn.disabled = false;
-          paySubmitBtn.textContent = "Proceed to Payment";
-          paymentStatusMsg.classList.add("hidden");
-          navigateTo("confirmed");
-        }, 900);
+      if (typeof window.Razorpay !== "function") {
+        paymentErrorMsg.textContent = "Unable to load Razorpay Checkout. Please check your internet connection and try again.";
+        paymentErrorMsg.classList.remove("hidden");
         return;
       }
 
       try {
-        const rzp = new window.Razorpay({
+        const options = {
           key: RAZORPAY_KEY_ID,
           amount: CONSULTATION_AMOUNT_PAISE,
           currency: "INR",
           name: "Move Better Coaching",
-          description: "45-Minute Consultation",
+          description: "45-Minute 1-on-1 Consultation",
           prefill: {
             name: name,
             email: email,
@@ -582,16 +536,21 @@
             color: "#000000",
           },
           handler: function (response) {
-            window.bookingPaymentId = response && response.razorpay_payment_id ? response.razorpay_payment_id : "";
+            latestPaymentId = response && response.razorpay_payment_id ? response.razorpay_payment_id : "";
             navigateTo("confirmed");
           },
-        });
+        };
 
+        const rzp = new window.Razorpay(options);
+        rzp.on("payment.failed", function () {
+          paymentErrorMsg.textContent = "Payment could not be completed. Please try again.";
+          paymentErrorMsg.classList.remove("hidden");
+        });
         rzp.open();
       } catch (err) {
         console.error("Razorpay checkout error:", err);
-        paymentStatusMsg.textContent = "Unable to open Razorpay checkout. Please try again.";
-        paymentStatusMsg.classList.remove("hidden");
+        paymentErrorMsg.textContent = "Unable to open Razorpay Checkout. Please refresh the page and try again.";
+        paymentErrorMsg.classList.remove("hidden");
       }
     });
   </script>
